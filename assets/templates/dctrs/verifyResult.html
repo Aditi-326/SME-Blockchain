@@ -1,0 +1,32 @@
+{% extends 'dctrs/doctorbase.html'%}
+{% load static %}
+{%block contents%}
+<div class="wrapper">
+    <div class="body3">
+        <div class="main">
+            <section id="content2">
+                <h2>Integrity Verification</h2>
+                <p style="font-size:20px;font-weight:bold;color:{% if status == 'VERIFIED' %}green{% else %}red{% endif %};">
+                    {{status}}
+                </p>
+                <p>{{reason}}</p>
+                {% if patient %}
+                <p><strong>Patient:</strong> {{patient.patientName}} &nbsp; <strong>Department:</strong> {{patient.department}}</p>
+                {% endif %}
+                {% if current_hash %}
+                <p><strong>Current SHA-256:</strong> <code>{{current_hash}}</code></p>
+                <p><strong>Stored SHA-256:</strong> <code>{{stored_hash}}</code></p>
+                <p><strong>Registered in block:</strong> {% if block_index %}#{{block_index}}{% else %}not found{% endif %}
+                   &nbsp; <strong>Chain valid:</strong> {{chain_ok}}</p>
+                {% endif %}
+                {% if image_data %}
+                <img src="{{image_data}}" style="max-width:100%;border:1px solid #ccc;" alt="decrypted medical image">
+                {% elif status == 'VERIFIED' %}
+                <p>Decrypted successfully (file type has no browser preview).</p>
+                {% endif %}
+                <p><a class="btn-link" href="{% url 'ViewMedicalInfo' %}">Back to patients</a></p>
+            </section>
+        </div>
+    </div>
+</div>
+{%endblock%}
